@@ -17,6 +17,7 @@
 #>
 function Get-OctodemoDemos {
     [CmdletBinding()]
+    [Alias('oodd')]
     param(
         [string]$Org = "octodemo",
         [string]$Repo = "bootstrap",
@@ -87,14 +88,14 @@ function Get-OctodemoDemos {
 
     return $ret
 
-} Export-ModuleMember -Function 'Get-OctodemoDemos'
+} Export-ModuleMember -Function 'Get-OctodemoDemos' -Alias 'oodd'
 
 function Get-OctodemoRepoFromIssue{
     [CmdletBinding()]
     param(
         [string]$url
     )
-    $json = gh issue view $url --comments --json comments
+    $json = gh issue view $url --json comments
     
     $issue = $json | ConvertFrom-Json -Depth 10
 
@@ -103,7 +104,7 @@ function Get-OctodemoRepoFromIssue{
 
     $lines = $comment -split "`n"
 
-    $line = $lines | Select-String -Pattern " 👉🏻 Get started with your Demo here:"
+    $line = $lines | Select-String -Pattern "### 🏠 Repository:"
 
     #if line is null return null
     if($null -eq $line){
@@ -145,6 +146,7 @@ function Get-RepoInfoFromString{
 
 function Open-OctodemoMyIssues{
     [CmdletBinding()]
+    [Alias('oomi')]
     param(
         [string]$Org = "octodemo",
         [string]$Repo = "bootstrap"
@@ -155,7 +157,7 @@ function Open-OctodemoMyIssues{
     $url = $url -replace "{repo}", $Repo
     
     Open-Url $url
-} Export-ModuleMember -Function 'Open-OctodemoMyIssues'
+} Export-ModuleMember -Function 'Open-OctodemoMyIssues' -Alias 'oomi'
 
 function Open-Url{
     [CmdletBinding()]
@@ -172,4 +174,4 @@ function Open-Url{
     } else {
         Write-Error "Unsupported platform"
     }
-} Export-ModuleMember -Function 'Open-Url'
+}
